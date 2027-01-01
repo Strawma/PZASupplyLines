@@ -1,5 +1,9 @@
 # PZA's Supply Lines (for Meitou)
 
+> **Version 0.21.0 (branch `feat/faction-profile-resolver`): faction profiles read from the loaded FactionData (overhauls).**
+> - **Data-driven faction profiles (`FactionProfileResolver`, `PlaceReader`, `PlaceWatch`, `FoodReplan`, `SupplyLinesSystem`)**: core multipliers and blocs stay explicit for the five canonical factions; every other faction gets `Slaver` from `FundamentalType.Slaver` (e.g. UWE Scavengers), its bloc from its resolved `LegalSystem` parent (e.g. UWE Rebirth supplies with the Holy Nation), and `NotReal` placeholder factions are inert (like fauna: no work, food, trade or caravans). Profiles are carried through `PlaceSpec` into `PlaceBuilder.BuildNodes` and refreshed on town switches, takeovers and food replans.
+> - **Tests**: new synthetic `FactionProfileTests` cover the canonical profiles, Slaver blocs, legal-system chains/cycles, inert NotReal factions, and nodes/replans; `InteropAndSquadTests`'s stale `ComposerLink.Forward` call is fixed so the suite compiles again.
+
 > **Version 0.20.3 (branch `release-0.20.3`; 227 unit tests pass; 18/18 fuzz targets pass): stop reporting famine for Skeleton-only factions and isolated hostile strongholds.**
 > - **Non-eating factions (`PlaceBuilder`, `SupplyWorld`)**: towns whose residents are all non-eating races (`is robot` or `hunger rate <= 0.001`, e.g. Black Desert City, Armor King, Skeleton-only factions) are marked `NoEat = Goods.Food` automatically, stopping false food-shortage/famine reports while keeping arms, iron, and materials trade intact.
 > - **Isolated hostile strongholds (`DailyReadout`)**: asleep/lair/fauna/non-eating places and isolated non-working strongholds (such as Tower of Spiders or Tower of Fog) are excluded from daily famine/starving counts unless captured by a working faction.
