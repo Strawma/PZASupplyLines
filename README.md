@@ -1,5 +1,8 @@
 # PZA's Supply Lines (for Meitou)
 
+> **Version 0.20.4 (branch `perf/ledger-snapshot-gate`; performance: no ledger rebuild without a consumer).**
+> - **Ledger snapshot source (`SupplyLines.Net/Hook.LedgerSource`)**: the multiplayer snapshot extra now publishes only on a server's world with at least one connected remote seat. Single-player worlds never encode snapshot extras, and the Ledger window reads `LedgerPublisher.Current()` itself, so the full ledger (`EconomyApi.Nodes`, caravans, news, ruins, prices, sorts) is no longer rebuilt every second for nobody.
+
 > **Version 0.20.3 (branch `release-0.20.3`; 227 unit tests pass; 18/18 fuzz targets pass): stop reporting famine for Skeleton-only factions and isolated hostile strongholds.**
 > - **Non-eating factions (`PlaceBuilder`, `SupplyWorld`)**: towns whose residents are all non-eating races (`is robot` or `hunger rate <= 0.001`, e.g. Black Desert City, Armor King, Skeleton-only factions) are marked `NoEat = Goods.Food` automatically, stopping false food-shortage/famine reports while keeping arms, iron, and materials trade intact.
 > - **Isolated hostile strongholds (`DailyReadout`)**: asleep/lair/fauna/non-eating places and isolated non-working strongholds (such as Tower of Spiders or Tower of Fog) are excluded from daily famine/starving counts unless captured by a working faction.
